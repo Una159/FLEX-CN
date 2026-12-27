@@ -30,7 +30,7 @@
         if (controller) {
             _important = YES;
             _title = [NSString stringWithFormat:
-                @"%@ (for %@)",
+                @"%@（对应 %@）",
                 NSStringFromClass([controller class]),
                 NSStringFromClass([view class])
             ];

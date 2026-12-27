@@ -227,10 +227,10 @@
                     
                     if (isWindowScene) {
                         if (isFLEXScene) {
-                            make.message(@"Already the FLEX window scene");
+                            make.message(@"已是 FLEX 窗口场景");
                         }
                         
-                        make.button(@"Set as FLEX Window Scene")
+                        make.button(@"设为 FLEX 窗口场景")
                         .handler(^(NSArray<NSString *> *strings) {
                             flex.windowScene = (id)scene;
                             [self showRevertOrDismissAlert:^{
@@ -239,7 +239,7 @@
                         }).enabled(!isFLEXScene);
                         make.button(@"取消").cancelStyle();
                     } else {
-                        make.message(@"Not a UIWindowScene");
+                        make.message(@"不是 UIWindowScene");
                         make.button(@"关闭").cancelStyle().handler(cancelHandler);
                     }
                 } showFrom:self];
@@ -251,33 +251,33 @@
     __block BOOL wasVisible;
     
     subtitle = [subtitle stringByAppendingString:
-        @"\n\n1) Adjust the FLEX window level relative to this window,\n"
-        "2) adjust this window's level relative to the FLEX window,\n"
-        "3) set this window's level to a specific value, or\n"
-        "4) make this window the key window if it isn't already."
+        @"\n\n1）相对于此窗口调整 FLEX 窗口层级；\n"
+        "2）相对于 FLEX 窗口调整此窗口层级；\n"
+        "3）将此窗口层级设为指定值；\n"
+        "4）如果此窗口尚非关键窗口，可将其设为关键窗口。"
     ];
     
     [FLEXAlert makeAlert:^(FLEXAlert *make) {
         make.title(NSStringFromClass(window.class)).message(subtitle);
-        make.button(@"Adjust FLEX Window Level").handler(^(NSArray<NSString *> *strings) {
+        make.button(@"调整 FLEX 窗口层级").handler(^(NSArray<NSString *> *strings) {
             targetWindow = flex; oldLevel = flex.windowLevel;
             flex.windowLevel = window.windowLevel + strings.firstObject.integerValue;
             
             [self showRevertOrDismissAlert:^{ targetWindow.windowLevel = oldLevel; }];
         });
-        make.button(@"Adjust This Window's Level").handler(^(NSArray<NSString *> *strings) {
+        make.button(@"调整此窗口层级").handler(^(NSArray<NSString *> *strings) {
             targetWindow = window; oldLevel = window.windowLevel;
             window.windowLevel = flex.windowLevel + strings.firstObject.integerValue;
             
             [self showRevertOrDismissAlert:^{ targetWindow.windowLevel = oldLevel; }];
         });
-        make.button(@"Set This Window's Level").handler(^(NSArray<NSString *> *strings) {
+        make.button(@"设置此窗口层级").handler(^(NSArray<NSString *> *strings) {
             targetWindow = window; oldLevel = window.windowLevel;
             window.windowLevel = strings.firstObject.integerValue;
             
             [self showRevertOrDismissAlert:^{ targetWindow.windowLevel = oldLevel; }];
         });
-        make.button(@"Make Key And Visible").handler(^(NSArray<NSString *> *strings) {
+        make.button(@"设为关键窗口并显示").handler(^(NSArray<NSString *> *strings) {
             oldKeyWindow = UIApplication.sharedApplication.keyWindow;
             wasVisible = window.hidden;
             [window makeKeyAndVisible];
@@ -289,7 +289,7 @@
         }).enabled(!window.isKeyWindow && !window.hidden);
         make.button(@"取消").cancelStyle().handler(cancelHandler);
         
-        make.textField(@"+/- window level, i.e. 5 or -10");
+        make.textField(@"窗口层级增减量，例如 5 或 -10");
     } showFrom:self];
 }
 

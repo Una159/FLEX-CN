@@ -72,11 +72,11 @@
     if (_typeEncoding.length) {
         _type = (FLEXTypeEncoding)[_typeEncoding characterAtIndex:0];
         FLEXGetSizeAndAlignment(_typeEncoding.UTF8String, &_size, nil);
-        sizeForDetails = [@(_size).stringValue stringByAppendingString:@" bytes"];
+        sizeForDetails = [@(_size).stringValue stringByAppendingString:@" 字节"];
     } else {
         _type = FLEXTypeEncodingNull;
-        typeForDetails = @"no type info";
-        sizeForDetails = @"unknown size";
+        typeForDetails = @"无类型信息";
+        sizeForDetails = @"大小未知";
     }
 
     Dl_info exeInfo;
@@ -85,7 +85,7 @@
     }
 
     _details = [NSString stringWithFormat:
-        @"%@, offset %@  —  %@",
+        @"%@，偏移量 %@ — %@",
         sizeForDetails, @(_offset), typeForDetails
     ];
 }

@@ -128,10 +128,10 @@
 
 - (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section {
     if (section == 0) {
-        return @"By default, JSON is rendered in a webview. Turn on "
-        "\"View JSON as a dictionary/array\" to convert JSON payloads "
-        "to objects and view them in an object explorer. "
-        "This setting requires a restart of the app.";
+        return @"默认在网页视图中显示 JSON。开启"
+        "“以字典／数组查看 JSON”后，会将 JSON 数据转换为对象，"
+        "并在对象浏览器中显示。"
+        "此设置需重启应用后生效。";
     }
     
     return nil;

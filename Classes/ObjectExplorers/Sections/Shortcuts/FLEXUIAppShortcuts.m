@@ -17,27 +17,27 @@
 
 + (instancetype)forObject:(UIApplication *)application {
     return [self forObject:application additionalRows:@[
-        [FLEXActionShortcut title:@"Open URL…"
+        [FLEXActionShortcut title:@"打开 URL…"
             subtitle:^NSString *(UIViewController *controller) {
                 return nil;
             }
             selectionHandler:^void(UIViewController *host, UIApplication *app) {
                 [FLEXAlert makeAlert:^(FLEXAlert *make) {
-                    make.title(@"Open URL");
+                    make.title(@"打开 URL");
                     make.message(
-                        @"This will call openURL: or openURL:options:completion: "
-                         "with the string below. 'Open if Universal' will only open "
-                         "the URL if it is a registered Universal Link."
+                        @"将使用系统 URL 打开接口处理下方输入。"
+                         "“仅打开通用链接”只处理"
+                         "已注册的 Universal Link。"
                     );
                     
                     make.textField(@"twitter://user?id=12345");
-                    make.button(@"Open").handler(^(NSArray<NSString *> *strings) {
+                    make.button(@"打开").handler(^(NSArray<NSString *> *strings) {
                         [self openURL:strings[0] inApp:app onlyIfUniveral:NO host:host];
                     });
-                    make.button(@"Open if Universal").handler(^(NSArray<NSString *> *strings) {
+                    make.button(@"仅打开通用链接").handler(^(NSArray<NSString *> *strings) {
                         [self openURL:strings[0] inApp:app onlyIfUniveral:YES host:host];
                     });
-                    make.button(@"Cancel").cancelStyle();
+                    make.button(@"取消").cancelStyle();
                 } showFrom:host];
             }
             accessoryType:^UITableViewCellAccessoryType(UIViewController *controller) {
@@ -58,14 +58,14 @@
             UIApplicationOpenURLOptionUniversalLinksOnly: @(universalOnly)
         } completionHandler:^(BOOL success) {
             if (!success) {
-                [FLEXAlert showAlert:@"No Universal Link Handler"
-                    message:@"No installed application is registered to handle this link."
+                [FLEXAlert showAlert:@"没有通用链接处理程序"
+                    message:@"没有已安装的应用注册处理此链接。"
                     from:host
                 ];
             }
         }];
     } else {
-        [FLEXAlert showAlert:@"Error" message:@"Invalid URL" from:host];
+        [FLEXAlert showAlert:@"错误" message:@"URL 无效" from:host];
     }
 }
 

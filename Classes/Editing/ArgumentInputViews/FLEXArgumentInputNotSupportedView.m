@@ -16,7 +16,7 @@
     if (self) {
         self.inputTextView.userInteractionEnabled = NO;
         self.inputTextView.backgroundColor = [FLEXColor secondaryGroupedBackgroundColorWithAlpha:0.5];
-        self.inputPlaceholderText = @"nil  (type not supported)";
+        self.inputPlaceholderText = @"nil（不支持此类型）";
         self.targetSize = FLEXArgumentInputViewSizeSmall;
     }
     return self;

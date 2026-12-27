@@ -75,7 +75,7 @@ struct block_object {
         }
         
         NSMutableString *summary = [NSMutableString stringWithFormat:
-            @"Type signature: %@\nSize: %@\nIs global: %@\nHas constructor: %@\nIs stret: %@",
+            @"类型签名：%@\n大小：%@\n是否全局：%@\n是否具有构造函数：%@\n是否采用 stret：%@",
             self.signatureString ?: @"nil", @(self.size),
             @((BOOL)(_flags & FLEXBlockOptionIsGlobal)),
             @((BOOL)(_flags & FLEXBlockOptionHasCtor)),
@@ -83,7 +83,7 @@ struct block_object {
         ];
         
         if (!self.signature) {
-            [summary appendFormat:@"\nNumber of arguments: %@", @(self.signature.numberOfArguments)];
+            [summary appendFormat:@"\n参数数量：%@ ", @(self.signature.numberOfArguments)];
         }
         
         _summary = summary.copy;

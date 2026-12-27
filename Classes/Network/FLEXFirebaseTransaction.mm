@@ -28,19 +28,19 @@ typedef std::string (*ReturnsString)(void *);
 static NSString *FLEXStringFromFIRRequestType(FLEXFIRRequestType type) {
     switch (type) {
         case FLEXFIRRequestTypeNotFirebase:
-            return @"not firebase";
+            return @"非 Firebase";
         case FLEXFIRRequestTypeFetchQuery:
-            return @"query fetch";
+            return @"查询获取";
         case FLEXFIRRequestTypeFetchDocument:
-            return @"document fetch";
+            return @"文档获取";
         case FLEXFIRRequestTypeSetData:
-            return @"set data";
+            return @"设置数据";
         case FLEXFIRRequestTypeUpdateData:
-            return @"update data";
+            return @"更新数据";
         case FLEXFIRRequestTypeAddDocument:
-            return @"create";
+            return @"创建";
         case FLEXFIRRequestTypeDeleteDocument:
-            return @"delete";
+            return @"删除";
     }
 
     return nil;
@@ -234,7 +234,7 @@ static FLEXFIRTransactionDirection FIRDirectionFromRequestType(FLEXFIRRequestTyp
         }
 
         [detailComponents addObject:self.direction == FLEXFIRTransactionDirectionPush ?
-            @"Push ↑" : @"Pull ↓"
+            @"推送 ↑" : @"拉取 ↓"
         ];
 
         if (self.direction == FLEXFIRTransactionDirectionPush) {
@@ -243,7 +243,7 @@ static FLEXFIRTransactionDirection FIRDirectionFromRequestType(FLEXFIRRequestTyp
 
         if (self.state == FLEXNetworkTransactionStateFinished || self.state == FLEXNetworkTransactionStateFailed) {
             if (self.direction == FLEXFIRTransactionDirectionPull) {
-                NSString *docCount = [NSString stringWithFormat:@"%@ document(s)", @(self.documents.count)];
+                NSString *docCount = [NSString stringWithFormat:@"%@ 个文档", @(self.documents.count)];
                 [detailComponents addObjectsFromArray:@[docCount]];
             }
         } else {

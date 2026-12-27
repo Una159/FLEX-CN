@@ -28,9 +28,9 @@
             blockInfo.summary,
             blockInfo.sourceDeclaration,
             signature.debugDescription,
-            [FLEXActionShortcut title:@"View Method Signature"
+            [FLEXActionShortcut title:@"查看方法签名"
                 subtitle:^NSString *(id block) {
-                    return signature.description ?: @"unsupported signature";
+                    return signature.description ?: @"不支持的签名";
                 }
                 viewer:^UIViewController *(id block) {
                     return [FLEXObjectExplorerFactory explorerViewControllerForObject:signature];
@@ -49,7 +49,7 @@
 }
 
 - (NSString *)title {
-    return @"Metadata";
+    return @"元数据";
 }
 
 - (NSInteger)numberOfLines {

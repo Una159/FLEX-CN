@@ -17,23 +17,23 @@
     NSString *readableString = nil;
     switch (state) {
         case FLEXNetworkTransactionStateUnstarted:
-            readableString = @"Unstarted";
+            readableString = @"未开始";
             break;
             
         case FLEXNetworkTransactionStateAwaitingResponse:
-            readableString = @"Awaiting Response";
+            readableString = @"正在等待响应";
             break;
             
         case FLEXNetworkTransactionStateReceivingData:
-            readableString = @"Receiving Data";
+            readableString = @"正在接收数据";
             break;
             
         case FLEXNetworkTransactionStateFinished:
-            readableString = @"Finished";
+            readableString = @"已完成";
             break;
             
         case FLEXNetworkTransactionStateFailed:
-            readableString = @"Failed";
+            readableString = @"失败";
             break;
     }
     return readableString;
@@ -266,7 +266,7 @@
 
 - (NSArray<NSString *> *)details API_AVAILABLE(ios(13.0)) {
     return @[
-        self.direction == FLEXWebsocketOutgoing ? @"SENT →" : @"→ RECEIVED",
+        self.direction == FLEXWebsocketOutgoing ? @"已发送 →" : @"→ 已接收",
         [NSByteCountFormatter
             stringFromByteCount:self.dataLength
             countStyle:NSByteCountFormatterCountStyleBinary

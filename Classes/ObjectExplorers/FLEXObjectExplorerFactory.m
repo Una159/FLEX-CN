@@ -123,41 +123,41 @@ static NSMutableDictionary<id<NSCopying>, Class> *classesToRegisteredSections = 
         case FLEXGlobalsRowRootViewController:
             return @"🌴  根视图控制器";
         case FLEXGlobalsRowProcessInfo:
-            return @"🚦  NSProcessInfo.processInfo";
+            return @"🚦  进程信息（NSProcessInfo）";
         case FLEXGlobalsRowUserDefaults:
             return @"💾  偏好设置";
         case FLEXGlobalsRowMainBundle:
-            return @"📦  NSBundle.mainBundle";
+            return @"📦  主资源包（NSBundle）";
         case FLEXGlobalsRowApplication:
-            return @"🚀  UIApplication.sharedApplication";
+            return @"🚀  应用实例（UIApplication）";
         case FLEXGlobalsRowMainScreen:
-            return @"💻  UIScreen.mainScreen";
+            return @"💻  主屏幕（UIScreen）";
         case FLEXGlobalsRowCurrentDevice:
-            return @"📱  UIDevice.currentDevice";
+            return @"📱  当前设备（UIDevice）";
         case FLEXGlobalsRowPasteboard:
-            return @"📋  UIPasteboard.generalPasteboard";
+            return @"📋  通用剪贴板（UIPasteboard）";
         case FLEXGlobalsRowURLSession:
-            return @"📡  NSURLSession.sharedSession";
+            return @"📡  共享会话（NSURLSession）";
         case FLEXGlobalsRowURLCache:
-            return @"⏳  NSURLCache.sharedURLCache";
+            return @"⏳  共享缓存（NSURLCache）";
         case FLEXGlobalsRowNotificationCenter:
-            return @"🔔  NSNotificationCenter.defaultCenter";
+            return @"🔔  通知中心（NSNotificationCenter）";
         case FLEXGlobalsRowMenuController:
-            return @"📎  UIMenuController.sharedMenuController";
+            return @"📎  菜单控制器（UIMenuController）";
         case FLEXGlobalsRowFileManager:
-            return @"🗄  NSFileManager.defaultManager";
+            return @"🗄  文件管理器（NSFileManager）";
         case FLEXGlobalsRowTimeZone:
-            return @"🌎  NSTimeZone.systemTimeZone";
+            return @"🌎  系统时区（NSTimeZone）";
         case FLEXGlobalsRowLocale:
-            return @"🗣  NSLocale.currentLocale";
+            return @"🗣  当前区域设置（NSLocale）";
         case FLEXGlobalsRowCalendar:
-            return @"📅  NSCalendar.currentCalendar";
+            return @"📅  当前日历（NSCalendar）";
         case FLEXGlobalsRowMainRunLoop:
-            return @"🏃🏻‍♂️  NSRunLoop.mainRunLoop";
+            return @"🏃🏻‍♂️  主运行循环（NSRunLoop）";
         case FLEXGlobalsRowMainThread:
-            return @"🧵  NSThread.mainThread";
+            return @"🧵  主线程（NSThread）";
         case FLEXGlobalsRowOperationQueue:
-            return @"📚  NSOperationQueue.mainQueue";
+            return @"📚  主队列（NSOperationQueue）";
         default: return nil;
     }
 }

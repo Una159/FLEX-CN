@@ -115,7 +115,7 @@ typedef NS_ENUM(NSUInteger, FLEXObjectReferenceSection) {
 
 + (NSArray<NSString *> *)defaultSectionTitles {
     return @[
-        @"", @"AutoLayout", @"Key-Value Observing", @"FLEX"
+        @"", @"自动布局", @"键值观察", @"FLEX"
     ];
 }
 

@@ -373,7 +373,7 @@ NSString * const kFREInsertClassConformance = @"INSERT INTO ClassConformance "
 }
 
 - (void)loadMetadata:(void(^)(NSString *status))progress {
-    progress(@"Loading metadata…");
+    progress(@"正在加载元数据…");
     
     FLEXRuntimeClient *runtime = FLEXRuntimeClient.runtime;
     
@@ -436,7 +436,7 @@ NSString * const kFREInsertClassConformance = @"INSERT INTO ClassConformance "
 }
 
 - (BOOL)addImages:(void(^)(NSString *status))progress {
-    progress(@"Adding loaded images…");
+    progress(@"正在添加已加载映像…");
     
     FLEXSQLiteDatabaseManager *database = self.db;
     NSArray *shortNames = self.loadedShortBundleNames;
@@ -480,7 +480,7 @@ NS_INLINE BOOL FREInsertProtocolMember(FLEXSQLiteDatabaseManager *db,
 }
 
 - (BOOL)addProtocols:(void(^)(NSString *status))progress {
-    progress([NSString stringWithFormat:@"Adding %@ protocols…", @(self.protocols.count)]);
+    progress([NSString stringWithFormat:@"正在添加 %@ 个协议…", @(self.protocols.count)]);
     
     FLEXSQLiteDatabaseManager *database = self.db;
     NSDictionary *imageIDs = self.bundlePathsToIDs;
@@ -552,7 +552,7 @@ NS_INLINE BOOL FREInsertProtocolMember(FLEXSQLiteDatabaseManager *db,
 }
 
 - (BOOL)addProtocolConformances:(void(^)(NSString *status))progress {
-    progress(@"Adding protocol-to-protocol conformances…");
+    progress(@"正在添加协议遵循关系…");
     
     FLEXSQLiteDatabaseManager *database = self.db;
     NSDictionary *protocolIDs = self.protocolsToIDs;
@@ -576,7 +576,7 @@ NS_INLINE BOOL FREInsertProtocolMember(FLEXSQLiteDatabaseManager *db,
 }
 
 - (BOOL)addClasses:(void(^)(NSString *status))progress {
-    progress([NSString stringWithFormat:@"Adding %@ classes…", @(self.classes.count)]);
+    progress([NSString stringWithFormat:@"正在添加 %@ 个类…", @(self.classes.count)]);
     
     FLEXSQLiteDatabaseManager *database = self.db;
     NSDictionary *imageIDs = self.bundlePathsToIDs;
@@ -604,7 +604,7 @@ NS_INLINE BOOL FREInsertProtocolMember(FLEXSQLiteDatabaseManager *db,
 }
 
 - (BOOL)setSuperclasses:(void(^)(NSString *status))progress {
-    progress(@"Setting superclasses…");
+    progress(@"正在设置父类…");
     
     FLEXSQLiteDatabaseManager *database = self.db;
     
@@ -638,7 +638,7 @@ NS_INLINE BOOL FREInsertProtocolMember(FLEXSQLiteDatabaseManager *db,
 }
 
 - (BOOL)addClassConformances:(void(^)(NSString *status))progress {
-    progress(@"Adding class-to-protocol conformances…");
+    progress(@"正在添加类与协议的遵循关系…");
     
     FLEXSQLiteDatabaseManager *database = self.db;
     NSDictionary *protocolIDs = self.protocolsToIDs;
@@ -663,7 +663,7 @@ NS_INLINE BOOL FREInsertProtocolMember(FLEXSQLiteDatabaseManager *db,
 }
 
 - (BOOL)addIvars:(void(^)(NSString *status))progress {
-    progress(@"Adding ivars…");
+    progress(@"正在添加实例变量…");
     
     FLEXSQLiteDatabaseManager *database = self.db;
     NSDictionary *imageIDs = self.bundlePathsToIDs;
@@ -696,7 +696,7 @@ NS_INLINE BOOL FREInsertProtocolMember(FLEXSQLiteDatabaseManager *db,
 }
 
 - (BOOL)addMethods:(void(^)(NSString *status))progress {
-    progress(@"Adding methods…");
+    progress(@"正在添加方法…");
     
     FLEXSQLiteDatabaseManager *database = self.db;
     NSDictionary *imageIDs = self.bundlePathsToIDs;
@@ -745,7 +745,7 @@ NS_INLINE BOOL FREInsertProtocolMember(FLEXSQLiteDatabaseManager *db,
 }
 
 - (BOOL)addProperties:(void(^)(NSString *status))progress {
-    progress(@"Adding properties…");
+    progress(@"正在添加属性…");
     
     FLEXSQLiteDatabaseManager *database = self.db;
     NSDictionary *imageIDs = self.bundlePathsToIDs;

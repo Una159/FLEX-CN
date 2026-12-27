@@ -16,7 +16,7 @@
     NSData *data = [NSData dataWithBytesNoCopy:(void *)string.UTF8String length:length freeWhenDone:NO];
     
     return [self forObject:string additionalRows:@[
-        [FLEXActionShortcut title:@"UTF-8 Data" subtitle:^NSString *(id _) {
+        [FLEXActionShortcut title:@"UTF-8 数据" subtitle:^NSString *(id _) {
             return data.description;
         } viewer:^UIViewController *(id _) {
             return [FLEXObjectExplorerFactory explorerViewControllerForObject:data];

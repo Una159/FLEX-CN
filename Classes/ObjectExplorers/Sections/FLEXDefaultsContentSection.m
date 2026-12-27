@@ -41,7 +41,7 @@
 #pragma mark - Overrides
 
 - (NSString *)title {
-    return @"Defaults";
+    return @"偏好设置";
 }
 
 - (void (^)(__kindof UIViewController *))didPressInfoButtonAction:(NSInteger)row {
@@ -56,7 +56,7 @@
             ];
             [host.navigationController pushViewController:controller animated:YES];
         } else {
-            [FLEXAlert showAlert:@"Oh No…" message:@"We can't edit this entry :(" from:host];
+            [FLEXAlert showAlert:@"提示" message:@"无法编辑此条目。" from:host];
         }
     };
 }

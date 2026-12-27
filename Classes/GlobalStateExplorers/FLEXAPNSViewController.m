@@ -348,9 +348,9 @@ static NSError *_apnsRegistrationError = nil;
     
     [FLEXAlert makeAlert:^(FLEXAlert *make) {
         make.title(@"设置")
-            .message(@"Enable or disable the capture of push notifications.\n\n")
-            .message(@"This will hook UIApplicationMain on launch until it is disabled, ")
-            .message(@"and swizzle some app delegate methods. Restart the app for changes to take effect.");
+            .message(@"启用或关闭推送通知记录。\n\n")
+            .message(@"启用后将在应用启动时拦截 UIApplicationMain，直至关闭。")
+            .message(@"部分应用委托方法会被替换。重启应用后生效。");
         
         make.button(apnsToggle).destructiveStyle().handler(^(NSArray<NSString *> *strings) {
             [defaults flex_toggleBoolForKey:kFLEXDefaultsAPNSCaptureEnabledKey];

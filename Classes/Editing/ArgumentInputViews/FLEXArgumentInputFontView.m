@@ -25,12 +25,12 @@
     if (self) {
         self.fontNameInput = [[FLEXArgumentInputFontsPickerView alloc] initWithArgumentTypeEncoding:FLEXEncodeClass(NSString)];
         self.fontNameInput.targetSize = FLEXArgumentInputViewSizeSmall;
-        self.fontNameInput.title = @"Font Name:";
+        self.fontNameInput.title = @"字体名称：";
         [self addSubview:self.fontNameInput];
         
         self.pointSizeInput = [FLEXArgumentInputViewFactory argumentInputViewForTypeEncoding:@encode(CGFloat)];
         self.pointSizeInput.targetSize = FLEXArgumentInputViewSizeSmall;
-        self.pointSizeInput.title = @"Point Size:";
+        self.pointSizeInput.title = @"字体大小：";
         [self addSubview:self.pointSizeInput];
     }
     return self;

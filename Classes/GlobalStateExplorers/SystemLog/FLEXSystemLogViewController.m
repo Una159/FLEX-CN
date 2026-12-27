@@ -225,16 +225,16 @@ static BOOL my_os_log_shim_enabled(void *addr) {
     NSString *persistence = persistent ? @"关闭持久化日志" : @"启用持久化日志";
 
     NSString *title = @"系统日志设置";
-    NSString *body = @"In iOS 10 and up, ASL has been replaced by os_log. "
-    "The os_log API is much more limited. Below, you can opt-into the old behavior "
-    "if you want cleaner, more reliable logs within FLEX, but this will break "
-    "anything that expects os_log to be working, such as Console.app. "
-    "This setting requires the app to restart to take effect. \n\n"
+    NSString *body = @"自 iOS 10 起，ASL 已被 os_log 取代。"
+    "os_log API 的限制更多。FLEX 可选择旧版日志行为，"
+    "但这可能影响依赖 os_log 的工具，"
+    "例如 macOS 控制台应用。"
+    "此设置需重启应用后生效。\n\n"
 
-    "To get as close to the old behavior as possible with os_log enabled, logs must "
-    "be collected manually at launch and stored. This setting has no effect "
-    "on iOS 9 and below, or if os_log is disabled. "
-    "You should only enable persistent logging when you need it.";
+    "若在启用 os_log 时使用持久化日志，需要在启动时收集并储存日志。"
+    "iOS 9 及以下系统或关闭 os_log 时，此设置无效。"
+    "请仅在需要时启用"
+    "持久化日志。";
 
     FLEXOSLogController *logController = (FLEXOSLogController *)self.logController;
 

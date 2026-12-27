@@ -116,7 +116,7 @@ static const NSInteger kFLEXLiveObjectsSortBySizeIndex = 2;
     if (filteredCount == totalCount) {
         // Unfiltered
         self.headerTitle = [NSString
-            stringWithFormat:@"%@ objects, %@",
+            stringWithFormat:@"%@ 个对象，%@",
             @(totalCount), [NSByteCountFormatter
                 stringFromByteCount:totalSize
                 countStyle:NSByteCountFormatterCountStyleFile
@@ -124,7 +124,7 @@ static const NSInteger kFLEXLiveObjectsSortBySizeIndex = 2;
         ];
     } else {
         self.headerTitle = [NSString
-            stringWithFormat:@"%@ of %@ objects, %@",
+            stringWithFormat:@"%@ / %@ 个对象，%@",
             @(filteredCount), @(totalCount), [NSByteCountFormatter
                 stringFromByteCount:filteredSize
                 countStyle:NSByteCountFormatterCountStyleFile
@@ -137,7 +137,7 @@ static const NSInteger kFLEXLiveObjectsSortBySizeIndex = 2;
 #pragma mark - FLEXGlobalsEntry
 
 + (NSString *)globalsEntryTitle:(FLEXGlobalsRow)row {
-    return @"💩  Heap Objects";
+    return @"💩  堆对象";
 }
 
 + (UIViewController *)globalsEntryViewController:(FLEXGlobalsRow)row {

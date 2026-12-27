@@ -92,7 +92,7 @@
         
         for (NSInteger i = 0; i < copyItems.count; i += 2) {
             NSString *key = copyItems[i], *value = copyItems[i+1];
-            NSString *title = collapseMenu ? key : [@"Copy " stringByAppendingString:key];
+            NSString *title = collapseMenu ? key : [@"复制" stringByAppendingString:key];
             
             UIAction *copy = [UIAction
                 actionWithTitle:title
@@ -110,7 +110,7 @@
         }
         
         UIMenu *copyMenu = [UIMenu
-            flex_inlineMenuWithTitle:@"Copy…" 
+            flex_inlineMenuWithTitle:@"复制…" 
             image:copyIcon
             children:actions
         ];

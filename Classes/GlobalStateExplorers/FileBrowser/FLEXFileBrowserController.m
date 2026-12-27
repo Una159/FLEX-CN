@@ -198,7 +198,7 @@ typedef NS_ENUM(NSUInteger, FLEXFileBrowserSortAttribute) {
     NSString *subtitle = nil;
     if (isDirectory) {
         NSUInteger count = [NSFileManager.defaultManager contentsOfDirectoryAtPath:fullPath error:NULL].count;
-        subtitle = [NSString stringWithFormat:@"%lu item%@", (unsigned long)count, (count == 1 ? @"" : @"s")];
+        subtitle = [NSString stringWithFormat:@"%lu 项", (unsigned long)count];
     } else {
         NSString *sizeString = [NSByteCountFormatter stringFromByteCount:attributes.fileSize countStyle:NSByteCountFormatterCountStyleFile];
         subtitle = [NSString stringWithFormat:@"%@ - %@", sizeString, attributes.fileModificationDate ?: @"从未修改"];

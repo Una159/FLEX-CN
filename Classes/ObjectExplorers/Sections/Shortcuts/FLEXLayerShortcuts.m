@@ -14,7 +14,7 @@
 
 + (instancetype)forObject:(CALayer *)layer {
     return [self forObject:layer additionalRows:@[
-        [FLEXActionShortcut title:@"Preview Image" subtitle:nil
+        [FLEXActionShortcut title:@"预览图片" subtitle:nil
             viewer:^UIViewController *(CALayer *layer) {
                 return [FLEXImagePreviewViewController previewForLayer:layer];
             }

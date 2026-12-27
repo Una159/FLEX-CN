@@ -300,7 +300,7 @@
 
     [FLEXAlert makeAlert:^(FLEXAlert *make) {
         make.title(@"新增一行");
-        make.message(@"Comma separate values to use in an INSERT statement.\n\n");
+        make.message(@"输入用于 INSERT 语句的逗号分隔值。\n\n");
         make.message(@"INSERT INTO [table] VALUES (your_input)");
         make.textField(@"5, 'John Smith', 14,...");
         make.button(@"插入").handler(^(NSArray<NSString *> *strings) {

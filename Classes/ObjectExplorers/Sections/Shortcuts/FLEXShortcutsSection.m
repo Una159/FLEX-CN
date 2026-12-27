@@ -178,7 +178,7 @@
 }
 
 - (NSString *)title {
-    return @"Shortcuts";
+    return @"快捷操作";
 }
 
 - (NSInteger)numberOfRows {

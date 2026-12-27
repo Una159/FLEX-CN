@@ -159,7 +159,7 @@ BOOL FLEXConstructorsShouldRun(void) {
 }
 
 + (NSString *)detailDescriptionForView:(UIView *)view {
-    return [NSString stringWithFormat:@"frame %@", [self stringForCGRect:view.frame]];
+    return [NSString stringWithFormat:@"位置与尺寸 %@ ", [self stringForCGRect:view.frame]];
 }
 
 + (UIImage *)circularImageWithColor:(UIColor *)color radius:(CGFloat)radius {

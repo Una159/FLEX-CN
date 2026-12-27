@@ -78,7 +78,7 @@ static FLEXRuntimeController *controller = nil;
 + (NSString *)shortBundleNameForClass:(NSString *)name {
     const char *imageName = class_getImageName(NSClassFromString(name));
     if (!imageName) {
-        return @"(unspecified)";
+        return @"（未指定）";
     }
     
     return [FLEXRuntimeClient.runtime shortNameForImageName:@(imageName)];

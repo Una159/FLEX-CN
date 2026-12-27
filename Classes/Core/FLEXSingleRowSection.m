@@ -89,7 +89,7 @@
 - (NSArray<NSString *> *)copyMenuItemsForRow:(NSInteger)row {
     NSString *const text = [self titleForRow:row];
     if (text.length) {
-        return @[@"Text", text];
+        return @[@"文本", text];
     }
     return nil;
 }

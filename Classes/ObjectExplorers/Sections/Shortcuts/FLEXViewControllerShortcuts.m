@@ -29,17 +29,17 @@
     };
     
     return [self forObject:viewController additionalRows:@[
-        [FLEXActionShortcut title:@"Push View Controller"
+        [FLEXActionShortcut title:@"推入视图控制器"
             subtitle:^NSString *(UIViewController *controller) {
-                return vcIsInuse(controller) ? @"In use, cannot push" : nil;
+                return vcIsInuse(controller) ? @"正在使用，无法推入" : nil;
             }
             selectionHandler:^void(UIViewController *host, UIViewController *controller) {
                 if (!vcIsInuse(controller)) {
                     [host.navigationController pushViewController:controller animated:YES];
                 } else {
                     [FLEXAlert
-                        showAlert:@"Cannot Push View Controller"
-                        message:@"This view controller's view is currently in use."
+                        showAlert:@"无法推入视图控制器"
+                        message:@"此视图控制器的视图正在使用。"
                         from:host
                     ];
                 }

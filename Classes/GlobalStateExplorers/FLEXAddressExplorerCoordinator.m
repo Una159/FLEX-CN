@@ -23,16 +23,16 @@
 #pragma mark - FLEXGlobalsEntry
 
 + (NSString *)globalsEntryTitle:(FLEXGlobalsRow)row {
-    return @"🔎  Address Explorer";
+    return @"🔎  地址浏览";
 }
 
 + (FLEXGlobalsEntryRowAction)globalsEntryRowAction:(FLEXGlobalsRow)row {
     return ^(UITableViewController *host) {
 
-        NSString *title = @"Explore Object at Address";
-        NSString *message = @"Paste a hexadecimal address below, starting with '0x'. "
-        "Use the unsafe option if you need to bypass pointer validation, "
-        "but know that it may crash the app if the address is invalid.";
+        NSString *title = @"查看指定地址的对象";
+        NSString *message = @"请检查十六进制地址格式。"
+        "不安全操作会跳过指针校验，"
+        "地址无效时可能导致应用崩溃。";
 
         [FLEXAlert makeAlert:^(FLEXAlert *make) {
             make.title(title).message(message);
@@ -45,13 +45,13 @@
                     [textField selectAll:nil];
                 }
             });
-            make.button(@"Explore").handler(^(NSArray<NSString *> *strings) {
+            make.button(@"查看").handler(^(NSArray<NSString *> *strings) {
                 [host tryExploreAddress:strings.firstObject safely:YES];
             });
-            make.button(@"Unsafe Explore").destructiveStyle().handler(^(NSArray *strings) {
+            make.button(@"不安全查看").destructiveStyle().handler(^(NSArray *strings) {
                 [host tryExploreAddress:strings.firstObject safely:NO];
             });
-            make.button(@"Cancel").cancelStyle();
+            make.button(@"取消").cancelStyle();
         } showFrom:host];
 
     };
@@ -76,10 +76,10 @@
 
     if (didParseAddress) {
         if (safely && ![FLEXRuntimeUtility pointerIsValidObjcObject:pointerValue]) {
-            error = @"The given address is unlikely to be a valid object.";
+            error = @"指定地址可能不是有效对象。";
         }
     } else {
-        error = @"Malformed address. Make sure it's not too long and starts with '0x'.";
+        error = @"地址格式无效，请检查输入。";
     }
 
     if (!error) {
@@ -87,7 +87,7 @@
         FLEXObjectExplorerViewController *explorer = [FLEXObjectExplorerFactory explorerViewControllerForObject:object];
         [self.navigationController pushViewController:explorer animated:YES];
     } else {
-        [FLEXAlert showAlert:@"Uh-oh" message:error from:self];
+        [FLEXAlert showAlert:@"提示" message:error from:self];
         [self deselectSelectedRow];
     }
 }

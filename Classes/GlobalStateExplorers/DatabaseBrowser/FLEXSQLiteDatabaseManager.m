@@ -186,7 +186,7 @@ kQuery(ROWIDS, @"SELECT rowid FROM \"%@\" ORDER BY rowid ASC");
             } else {
                 // We executed a query like INSERT, UDPATE, or DELETE
                 int rowsAffected = sqlite3_changes(_db);
-                NSString *message = [NSString stringWithFormat:@"%d row(s) affected", rowsAffected];
+                NSString *message = [NSString stringWithFormat:@"影响 %d 行", rowsAffected];
                 result = _lastResult = [FLEXSQLResult message:message];
             }
         } else {
@@ -296,7 +296,7 @@ kQuery(ROWIDS, @"SELECT rowid FROM \"%@\" ORDER BY rowid ASC");
         case SQLITE_FLOAT:
             return  @(sqlite3_column_double(stmt, columnIdx)).stringValue;
         case SQLITE_BLOB:
-            return [NSString stringWithFormat:@"Data (%@ bytes)",
+            return [NSString stringWithFormat:@"数据（%@ 字节）",
                 @([self dataForColumnIndex:columnIdx stmt:stmt].length)
             ];
             

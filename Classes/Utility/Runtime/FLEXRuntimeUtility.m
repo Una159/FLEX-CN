@@ -828,7 +828,7 @@ NSString * const FLEXRuntimeUtilityErrorDomain = @"FLEXRuntimeUtilityErrorDomain
             const char *nameStart = encodingCString + 1;
             // For anonymous structs
             if (nameStart[0] == FLEXTypeEncodingUnknown) {
-                return @"anonymous struct";
+                return @"匿名结构体";
             } else {
                 NSString *const structName = [encodingString
                     substringWithRange:NSMakeRange(nameStart - encodingCString, equals - nameStart)

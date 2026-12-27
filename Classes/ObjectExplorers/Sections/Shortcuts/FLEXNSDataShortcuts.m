@@ -15,9 +15,9 @@
     NSString *string = [self stringForData:data];
     
     return [self forObject:data additionalRows:@[
-        [FLEXActionShortcut title:@"UTF-8 String" subtitle:^(NSData *object) {
+        [FLEXActionShortcut title:@"UTF-8 字符串" subtitle:^(NSData *object) {
             return string.length ? string : (string ?
-                @"Data is not a UTF8 String" : @"Empty string"
+                @"数据不是 UTF-8 字符串" : @"空字符串"
             );
         } viewer:^UIViewController *(id object) {
             return [FLEXObjectExplorerFactory explorerViewControllerForObject:string];

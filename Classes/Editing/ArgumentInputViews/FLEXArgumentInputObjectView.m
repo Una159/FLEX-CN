@@ -78,7 +78,7 @@ typedef NS_ENUM(NSUInteger, FLEXArgInputObjectType) {
     switch (inputType) {
         case FLEXArgInputObjectTypeJSON:
             self.inputPlaceholderText =
-            @"You can put any valid JSON here, such as a string, number, array, or dictionary:"
+            @"可在此输入有效 JSON，例如字符串、数字、数组或字典："
             "\n\"This is a string\""
             "\n1234"
             "\n{ \"name\": \"Bob\", \"age\": 47 }"

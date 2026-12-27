@@ -71,7 +71,7 @@ static NSMutableDictionary<NSString *, NSArray<NSString *> *> *structFieldNameRe
             if (fieldIndex < customTitles.count) {
                 inputView.title = customTitles[fieldIndex];
             } else {
-                inputView.title = [NSString stringWithFormat:@"%@ field %lu (%@)",
+                inputView.title = [NSString stringWithFormat:@"%@ 字段 %lu（%@）",
                     structName, (unsigned long)fieldIndex, prettyTypeEncoding
                 ];
             }

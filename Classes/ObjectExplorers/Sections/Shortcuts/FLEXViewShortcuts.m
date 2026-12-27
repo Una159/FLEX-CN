@@ -62,7 +62,7 @@
     UIViewController *controller = [FLEXViewShortcuts nearestViewControllerForView:view];
 
     return [self forObject:view additionalRows:@[
-        [FLEXActionShortcut title:@"Nearest View Controller"
+        [FLEXActionShortcut title:@"最近的视图控制器"
             subtitle:^NSString *(id view) {
                 return [FLEXRuntimeUtility safeDescriptionForObject:controller];
             }
@@ -73,8 +73,8 @@
                 return controller ? UITableViewCellAccessoryDisclosureIndicator : UITableViewCellAccessoryNone;
             }
         ],
-        [FLEXActionShortcut title:@"Preview Image" subtitle:^NSString *(UIView *view) {
-                return !CGRectIsEmpty(view.bounds) ? @"" : @"Unavailable with empty bounds";
+        [FLEXActionShortcut title:@"预览图片" subtitle:^NSString *(UIView *view) {
+                return !CGRectIsEmpty(view.bounds) ? @"" : @"视图区域为空，无法预览";
             }
             viewer:^UIViewController *(UIView *view) {
                 return [FLEXImagePreviewViewController previewForView:view];
