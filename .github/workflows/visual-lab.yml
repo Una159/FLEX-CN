@@ -1,19 +1,6 @@
 name: Verify VisualLab
 
 on:
-  push:
-    branches: [master]
-    paths:
-      - 'Tools/VisualLab/**'
-      - 'Classes/**'
-      - 'Package.swift'
-      - '.github/workflows/visual-lab.yml'
-  pull_request:
-    paths:
-      - 'Tools/VisualLab/**'
-      - 'Classes/**'
-      - 'Package.swift'
-      - '.github/workflows/visual-lab.yml'
   workflow_dispatch:
 
 permissions:

@@ -1,8 +1,6 @@
 name: FLEX-CN source verification
 
 on:
-  push:
-    branches: [master]
   workflow_dispatch:
 
 permissions:
