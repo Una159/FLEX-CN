@@ -43,3 +43,7 @@ FLEX-CN 是基于 [FLEX（Flipboard Explorer）](https://github.com/FLEXTool/FLE
 FLEX 由 Flipboard 与 FLEX 社区开发。本项目保留原始 [LICENSE](LICENSE) 及上游版权声明，并遵守其中的分发限制。FLEX 使用了私有 API，其许可证明确禁止将其包含在提交 App Store 的应用中。
 
 感谢所有上游贡献者。FLEX-CN 为独立维护版本，不代表上游官方发布。
+
+## 独立开发模块
+
+[VisualLab](Tools/VisualLab/README.md) · 中文可视化组件预览与样式实验室。
