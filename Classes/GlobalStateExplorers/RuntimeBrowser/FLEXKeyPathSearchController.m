@@ -357,9 +357,9 @@
     } else if (self.bundlesOrClasses) {
         NSInteger count = self.bundlesOrClasses.count;
         if (self.keyPath.classKey) {
-            return FLEXPluralString(count, @"classes", @"class");
+            return FLEXPluralString(count, @"个类", @"个类");
         } else {
-            return FLEXPluralString(count, @"bundles", @"bundle");
+            return FLEXPluralString(count, @"个包", @"个包");
         }
     }
 

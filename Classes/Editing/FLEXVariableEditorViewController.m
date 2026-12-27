@@ -95,7 +95,7 @@
     [self.scrollView addSubview:self.fieldEditorView];
     
     _actionButton = [[UIBarButtonItem alloc]
-        initWithTitle:@"Set"
+        initWithTitle:@"设置"
         style:UIBarButtonItemStyleDone
         target:self
         action:@selector(actionButtonPressed:)

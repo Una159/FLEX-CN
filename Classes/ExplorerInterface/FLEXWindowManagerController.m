@@ -32,9 +32,9 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     
-    self.title = @"Windows";
+    self.title = @"窗口";
     if (@available(iOS 13, *)) {
-        self.title = @"Windows and Scenes";
+        self.title = @"窗口与场景";
     }
     
     [self disableToolbar];
@@ -49,7 +49,7 @@
     self.windows = UIApplication.sharedApplication.windows;
     self.keyWindowSubtitle = self.windowSubtitles[[self.windows indexOfObject:self.keyWindow]];
     self.windowSubtitles = [self.windows flex_mapped:^id(UIWindow *window, NSUInteger idx) {
-        return [NSString stringWithFormat:@"Level: %@ — Root: %@",
+        return [NSString stringWithFormat:@"层级：%@ — 根控制器：%@",
             @(window.windowLevel), window.rootViewController
         ];
     }];
@@ -87,14 +87,14 @@
     }
     
     [FLEXAlert makeAlert:^(FLEXAlert *make) {
-        make.title(@"Keep Changes?");
-        make.message(@"If you do not wish to keep these settings, choose 'Revert Changes' below.");
+        make.title(@"保留更改？");
+        make.message(@"如果不想保留更改，请选择下方的“撤销更改”。");
         
-        make.button(@"Keep Changes").destructiveStyle();
-        make.button(@"Keep Changes and Dismiss").destructiveStyle().handler(^(NSArray<NSString *> *strings) {
+        make.button(@"保留更改").destructiveStyle();
+        make.button(@"保留更改并关闭").destructiveStyle().handler(^(NSArray<NSString *> *strings) {
             [self dismissAnimated];
         });
-        make.button(@"Revert Changes").cancelStyle().handler(^(NSArray<NSString *> *strings) {
+        make.button(@"撤销更改").cancelStyle().handler(^(NSArray<NSString *> *strings) {
             revertBlock();
             [self reloadData];
             [self.tableView reloadData];
@@ -109,7 +109,7 @@
     
     if ([scene isKindOfClass:[UIWindowScene class]]) {
         UIWindowScene *windowScene = (id)scene;
-        suffix = FLEXPluralString(windowScene.windows.count, @"windows", @"window");
+        suffix = FLEXPluralString(windowScene.windows.count, @"个窗口", @"个窗口");
     }
     
     NSMutableString *description = state.mutableCopy;
@@ -126,16 +126,16 @@
 - (NSString *)stringFromSceneState:(UISceneActivationState)state API_AVAILABLE(ios(13)) {
     switch (state) {
         case UISceneActivationStateUnattached:
-            return @"Unattached";
+            return @"未连接";
         case UISceneActivationStateForegroundActive:
-            return @"Active";
+            return @"活跃";
         case UISceneActivationStateForegroundInactive:
-            return @"Inactive";
+            return @"非活跃";
         case UISceneActivationStateBackground:
-            return @"Backgrounded";
+            return @"后台";
     }
     
-    return [NSString stringWithFormat:@"Unknown state: %@", @(state)];
+    return [NSString stringWithFormat:@"未知状态：%@", @(state)];
 }
 
 
@@ -151,9 +151,9 @@
 
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
     switch (section) {
-        case 0: return @"Key Window";
-        case 1: return @"Windows";
-        case 2: return @"Connected Scenes";
+        case 0: return @"关键窗口";
+        case 1: return @"窗口";
+        case 2: return @"已连接的场景";
     }
     
     return nil;
@@ -187,7 +187,7 @@
     
     cell.textLabel.text = window.description;
     cell.detailTextLabel.text = [NSString
-        stringWithFormat:@"Level: %@ — Root: %@",
+        stringWithFormat:@"层级：%@ — 根控制器：%@",
         @((NSInteger)window.windowLevel), window.rootViewController.class
     ];
     
@@ -237,10 +237,10 @@
                                 flex.windowScene = oldScene;
                             }];
                         }).enabled(!isFLEXScene);
-                        make.button(@"Cancel").cancelStyle();
+                        make.button(@"取消").cancelStyle();
                     } else {
                         make.message(@"Not a UIWindowScene");
-                        make.button(@"Dismiss").cancelStyle().handler(cancelHandler);
+                        make.button(@"关闭").cancelStyle().handler(cancelHandler);
                     }
                 } showFrom:self];
             }
@@ -287,7 +287,7 @@
                 [oldKeyWindow makeKeyWindow];
             }];
         }).enabled(!window.isKeyWindow && !window.hidden);
-        make.button(@"Cancel").cancelStyle().handler(cancelHandler);
+        make.button(@"取消").cancelStyle().handler(cancelHandler);
         
         make.textField(@"+/- window level, i.e. 5 or -10");
     } showFrom:self];

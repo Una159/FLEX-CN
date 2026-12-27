@@ -43,7 +43,7 @@
             "<meta name='viewport' content='initial-scale=1.0'></head><body><pre>%@</pre></body>";
 
         // Loading message for when input text takes a long time to escape
-        NSString *loadingMessage = [NSString stringWithFormat:html, @"Loading..."];
+        NSString *loadingMessage = [NSString stringWithFormat:html, @"正在加载…"];
         [self.webView loadHTMLString:loadingMessage baseURL:nil];
 
         // Escape HTML on a background thread
@@ -80,7 +80,7 @@
     
     if (self.originalText.length > 0) {
         self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc]
-            initWithTitle:@"Copy" style:UIBarButtonItemStylePlain target:self action:@selector(copyButtonTapped:)
+            initWithTitle:@"复制" style:UIBarButtonItemStylePlain target:self action:@selector(copyButtonTapped:)
         ];
     }
 }

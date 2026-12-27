@@ -171,7 +171,7 @@
 #pragma mark - FLEXGlobalsEntry
 
 + (NSString *)globalsEntryTitle:(FLEXGlobalsRow)row {
-    return @"📚  Runtime Browser";
+    return @"📚  运行时浏览器";
 }
 
 + (UIViewController *)globalsEntryViewController:(FLEXGlobalsRow)row {

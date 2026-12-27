@@ -160,7 +160,7 @@ typedef NS_ENUM(NSUInteger, FLEXObjectReferenceSection) {
 + (instancetype)subclassesOfClassWithName:(NSString *)className {
     NSArray<FLEXObjectRef *> *references = [FLEXRuntimeUtility subclassesOfClassWithName:className];
     FLEXObjectListViewController *controller = [[self alloc] initWithReferences:references];
-    controller.title = [NSString stringWithFormat:@"Subclasses of %@ (%@)",
+    controller.title = [NSString stringWithFormat:@"%@ 的子类（%@）",
         className, @(references.count)
     ];
 
@@ -177,7 +177,7 @@ typedef NS_ENUM(NSUInteger, FLEXObjectReferenceSection) {
         predicates:self.defaultPredicates
         sectionTitles:self.defaultSectionTitles
     ];
-    viewController.title = [NSString stringWithFormat:@"Referencing %@ %p",
+    viewController.title = [NSString stringWithFormat:@"引用 %@ %p",
         [FLEXRuntimeUtility safeClassNameForObject:object], object
     ];
     return viewController;

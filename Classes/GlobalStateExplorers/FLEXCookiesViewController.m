@@ -23,7 +23,7 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
 
-    self.title = @"Cookies";
+    self.title = @"Cookie";
 }
 
 - (NSString *)headerTitle {
@@ -66,7 +66,7 @@
 
 - (void)reloadData {
     self.headerTitle = [NSString stringWithFormat:
-        @"%@ cookies", @(self.cookies.filteredList.count)
+        @"%@ 个 Cookie", @(self.cookies.filteredList.count)
     ];
     [super reloadData];
 }
@@ -74,7 +74,7 @@
 #pragma mark - FLEXGlobalsEntry
 
 + (NSString *)globalsEntryTitle:(FLEXGlobalsRow)row {
-    return @"🍪  Cookies";
+    return @"🍪  Cookie";
 }
 
 + (UIViewController *)globalsEntryViewController:(FLEXGlobalsRow)row {

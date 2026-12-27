@@ -114,7 +114,7 @@ static BOOL my_os_log_shim_enabled(void *addr) {
     }
 
     self.tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
-    self.title = @"Waiting for Logs...";
+    self.title = @"正在等待日志…";
 
     // Toolbar buttons //
 
@@ -221,10 +221,10 @@ static BOOL my_os_log_shim_enabled(void *addr) {
     BOOL disableOSLog = defaults.flex_disableOSLog;
     BOOL persistent = defaults.flex_cacheOSLogMessages;
 
-    NSString *aslToggle = disableOSLog ? @"Enable os_log (default)" : @"Disable os_log";
-    NSString *persistence = persistent ? @"Disable persistent logging" : @"Enable persistent logging";
+    NSString *aslToggle = disableOSLog ? @"启用 os_log（默认）" : @"关闭 os_log";
+    NSString *persistence = persistent ? @"关闭持久化日志" : @"启用持久化日志";
 
-    NSString *title = @"System Log Settings";
+    NSString *title = @"系统日志设置";
     NSString *body = @"In iOS 10 and up, ASL has been replaced by os_log. "
     "The os_log API is much more limited. Below, you can opt-into the old behavior "
     "if you want cleaner, more reliable logs within FLEX, but this will break "
@@ -249,7 +249,7 @@ static BOOL my_os_log_shim_enabled(void *addr) {
             logController.persistent = !persistent;
             [logController.messages addObjectsFromArray:self.logMessages.list];
         });
-        make.button(@"Dismiss").cancelStyle();
+        make.button(@"关闭").cancelStyle();
     } showFrom:self];
 }
 
@@ -257,7 +257,7 @@ static BOOL my_os_log_shim_enabled(void *addr) {
 #pragma mark - FLEXGlobalsEntry
 
 + (NSString *)globalsEntryTitle:(FLEXGlobalsRow)row {
-    return @"⚠️  System Log";
+    return @"⚠️  系统日志";
 }
 
 + (UIViewController *)globalsEntryViewController:(FLEXGlobalsRow)row {
@@ -296,7 +296,7 @@ contextMenuConfigurationForRowAtIndexPath:(NSIndexPath *)indexPath
     weakify(self)
     return [UIContextMenuConfiguration configurationWithIdentifier:nil previewProvider:nil
         actionProvider:^UIMenu *(NSArray<UIMenuElement *> *suggestedActions) {
-            UIAction *copy = [UIAction actionWithTitle:@"Copy"
+            UIAction *copy = [UIAction actionWithTitle:@"复制"
                                                  image:nil
                                             identifier:@"Copy"
                                                handler:^(UIAction *action) { strongify(self)

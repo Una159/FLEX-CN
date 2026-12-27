@@ -117,15 +117,15 @@ static NSMutableDictionary<id<NSCopying>, Class> *classesToRegisteredSections = 
 + (NSString *)globalsEntryTitle:(FLEXGlobalsRow)row  {
     switch (row) {
         case FLEXGlobalsRowAppDelegate:
-            return @"🎟  App Delegate";
+            return @"🎟  应用委托（App Delegate）";
         case FLEXGlobalsRowKeyWindow:
-            return @"🔑  Key Window";
+            return @"🔑  关键窗口";
         case FLEXGlobalsRowRootViewController:
-            return @"🌴  Root View Controller";
+            return @"🌴  根视图控制器";
         case FLEXGlobalsRowProcessInfo:
             return @"🚦  NSProcessInfo.processInfo";
         case FLEXGlobalsRowUserDefaults:
-            return @"💾  Preferences";
+            return @"💾  偏好设置";
         case FLEXGlobalsRowMainBundle:
             return @"📦  NSBundle.mainBundle";
         case FLEXGlobalsRowApplication:
@@ -247,7 +247,7 @@ static NSMutableDictionary<id<NSCopying>, Class> *classesToRegisteredSections = 
                     ];
                     [host.navigationController pushViewController:explorer animated:YES];
                 } else {
-                    NSString *msg = @"The app delegate doesn't respond to -window";
+                    NSString *msg = @"应用委托不响应 -window";
                     [FLEXAlert showAlert:@":(" message:msg from:host];
                 }
             };
