@@ -1,0 +1,39 @@
+name: FLEX-CN source verification
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  simulator-compile:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect toolchain
+        run: |
+          xcodebuild -version
+          xcodebuild -list -project FLEX.xcodeproj
+      - name: Compile upstream debug framework for iOS Simulator
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p build-logs
+          xcodebuild -project FLEX.xcodeproj \
+            -scheme FLEX \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/flex-cn-derived" \
+            CODE_SIGNING_ALLOWED=NO \
+            build | tee build-logs/simulator-compile.log
+      - name: Upload compile log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: flex-cn-simulator-compile-log
+          path: build-logs/
+          if-no-files-found: ignore
