@@ -41,7 +41,7 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     
-    self.title = @"View Controllers at Tap";
+    self.title = @"点选位置的视图控制器";
     self.showsSearchBar = YES;
     [self disableToolbar];
 }
@@ -65,7 +65,7 @@
         animated:YES];
     };
     
-    self.section.customTitle = @"View Controllers";
+    self.section.customTitle = @"视图控制器";
     return @[self.section];
 }
 

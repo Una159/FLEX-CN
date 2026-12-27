@@ -11,7 +11,7 @@
 @implementation FLEXColorPreviewSection
 
 + (instancetype)forObject:(UIColor *)color {
-    return [self title:@"Color" reuse:nil cell:^(__kindof UITableViewCell *cell) {
+    return [self title:@"颜色" reuse:nil cell:^(__kindof UITableViewCell *cell) {
         cell.backgroundColor = color;
     }];
 }

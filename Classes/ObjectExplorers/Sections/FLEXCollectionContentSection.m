@@ -165,7 +165,7 @@ typedef NS_ENUM(NSUInteger, FLEXCollectionType) {
             return self.customTitle;
         }
         
-        return FLEXPluralString(self.cachedCollection.count, @"Entries", @"Entry");
+        return FLEXPluralString(self.cachedCollection.count, @"条记录", @"条记录");
     }
     
     return nil;
