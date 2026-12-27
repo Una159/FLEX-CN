@@ -36,6 +36,12 @@ private struct DemoHome: View {
                     Label("组件外观实验室", systemImage: "slider.horizontal.3")
                 }
                 .accessibilityIdentifier("open-visual-lab")
+                NavigationLink {
+                    ActionStripLabView()
+                } label: {
+                    Label("动态操作栏实验", systemImage: "rectangle.split.3x1")
+                }
+                .accessibilityIdentifier("open-action-strip")
             }
             Section("本地示例控件") {
                 Toggle("示例开关", isOn: $enabled)
