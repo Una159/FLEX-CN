@@ -15,8 +15,14 @@ iOS 可视化组件实验室 · 独立开发模块
 
 iOS 16+。将本目录作为 Swift Package 添加到自有应用的开发工程，选择 VisualLabUI 产品。在 SwiftUI 的调试预览页面中呈现 VisualLabView()，或传入自定义 PreviewDocument。其组件是独立预览，不是宿主视图的替身。
 
+## 自有应用演示
+
+`Demo/VisualLabDemo.xcodeproj` 使用本仓库的本地 FLEX 源码和 VisualLabUI 两个产品，无远程包依赖替代中文版。Debug 运行时，首页可手动打开 FLEX-CN 调试界面，或进入独立外观实验室。演示应用仅使用本地示例控件，无账户、网络请求或第三方应用接入。
+
+独立工作流运行核心测试、编译并启动模拟器演示应用，保留构建日志与首页截图。此检查不等同于全界面真机验收。原 FLEX 许可证及版权声明仍然适用。
+
 核心模型测试：`swift test --package-path Tools/VisualLab`（从仓库根目录执行）。
 
 ## 边界
 
-此模块不接入 FLEX 运行时、不包含动态库注入、不读取宿主应用私有数据，也不修改现有 FLEX 构建或 XEnhance。原 FLEX 的版权和许可证保持原样。VisualLab 通过独立工作流验证核心测试及 iOS 模拟器 SDK 编译；真机显示和交互需另行验收。
+VisualLabUI 核心模块不调用 FLEX 运行时；演示应用仅在 Debug 下通过其公开入口打开现有中文界面。不包含动态库注入、不读取宿主应用私有数据，也不修改现有 FLEX 构建或 XEnhance。原 FLEX 的版权和许可证保持原样。VisualLab 通过独立工作流验证核心测试及 iOS 模拟器 SDK 编译；真机显示和交互需另行验收。
