@@ -18,6 +18,8 @@ The project focuses on interface localization while preserving upstream architec
 
 Based on FLEX **5.22.10**, all 174 Objective-C / Objective-C++ implementation files have been reviewed. As of [baa7b1d](https://github.com/Una159/FLEX-CN/commit/baa7b1d), 72 source files and 555 display-text occurrences have been updated.
 
+A subsequent localization pass statically screened all 174 implementation files and 254 headers for first-level entries, second-level categories and third-level actions, including editor prompts and accessible log controls. See the maintenance record for remaining device validation.
+
 Class names, method names, APIs, configuration keys, technical identifiers, and dynamic data retain their original meaning. System-generated logs and exceptions are not guaranteed to appear in Chinese. Complete interface coverage and physical-device compatibility still require verification.
 
 See the [localization maintenance record](LOCALIZATION.zh-Hans.md) for details.

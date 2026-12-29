@@ -18,6 +18,8 @@ FLEX-CN 是基于 [FLEX（Flipboard Explorer）](https://github.com/FLEXTool/FLE
 
 以 FLEX **5.22.10** 为基线，已对 174 个 Objective-C / Objective-C++ 实现文件进行集中审查，累计修改 72 个源码文件、555 处显示文字（截至提交 [baa7b1d](https://github.com/Una159/FLEX-CN/commit/baa7b1d)）。
 
+本轮已对一级入口、二级分类、三级操作与提示进行增量复核，补齐对象编辑器、排序、日志操作、网络分类等显示文案。静态筛查覆盖 174 个实现文件和 254 个头文件；新增补丁及真机验收范围见维护记录。
+
 类名、方法名、API 名称、配置键、技术标识符及动态数据保留原有含义。系统生成的日志和异常信息不保证中文显示。完整界面覆盖率与真机兼容性仍需验证。
 
 详细记录见 [汉化维护记录](LOCALIZATION.zh-Hans.md)。

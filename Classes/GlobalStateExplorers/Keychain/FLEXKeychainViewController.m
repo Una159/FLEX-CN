@@ -82,7 +82,7 @@
 
 - (void)refreshSectionTitle {
     self.section.customTitle = FLEXPluralString(
-        self.section.filteredList.count, @"items", @"item"
+        self.section.filteredList.count, @"项", @"项"
     );
 }
 
@@ -162,8 +162,8 @@
     [FLEXAlert makeAlert:^(FLEXAlert *make) {
         make.title(@"新增钥匙串项目");
         make.textField(@"服务名称");
-        make.textField(@"Account");
-        make.textField(@"Password");
+        make.textField(@"账户");
+        make.textField(@"密码");
         make.button(@"取消").cancelStyle();
         make.button(@"保存").handler(^(NSArray<NSString *> *strings) {
             // Display errors

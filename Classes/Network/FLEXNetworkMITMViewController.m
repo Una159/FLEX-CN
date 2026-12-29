@@ -60,7 +60,7 @@ typedef NS_ENUM(NSInteger, FLEXNetworkObserverMode) {
     self.showsSearchBar = YES;
     self.pinSearchBar = YES;
     self.showSearchBarInitially = NO;
-    NSMutableArray *scopeTitles = [NSMutableArray arrayWithObject:@"REST"];
+    NSMutableArray *scopeTitles = [NSMutableArray arrayWithObject:@"REST 请求"];
     
     _HTTPDataSource = [FLEXMITMDataSource dataSourceWithProvider:^NSArray * {
         return FLEXNetworkRecorder.defaultRecorder.HTTPTransactions;
@@ -70,11 +70,11 @@ typedef NS_ENUM(NSInteger, FLEXNetworkObserverMode) {
         _firebaseDataSource = [FLEXMITMDataSource dataSourceWithProvider:^NSArray * {
             return FLEXNetworkRecorder.defaultRecorder.firebaseTransactions;
         }];
-        [scopeTitles insertObject:@"Firebase" atIndex:0]; // First space
+        [scopeTitles insertObject:@"Firebase 请求" atIndex:0]; // First space
     }
 
     if (kWebsocketsAvailable) {
-        [scopeTitles addObject:@"Websockets"]; // Last space
+        [scopeTitles addObject:@"WebSocket 连接"]; // Last space
         _websocketDataSource = [FLEXMITMDataSource dataSourceWithProvider:^NSArray * {
             return FLEXNetworkRecorder.defaultRecorder.websocketTransactions;
         }];

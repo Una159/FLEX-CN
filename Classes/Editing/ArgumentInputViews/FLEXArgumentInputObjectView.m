@@ -33,7 +33,7 @@ typedef NS_ENUM(NSUInteger, FLEXArgInputObjectType) {
         self.inputTextView.keyboardType = UIKeyboardTypeNumbersAndPunctuation;
         self.targetSize = FLEXArgumentInputViewSizeLarge;
 
-        self.objectTypeSegmentControl = [[UISegmentedControl alloc] initWithItems:@[@"Value", @"Address"]];
+        self.objectTypeSegmentControl = [[UISegmentedControl alloc] initWithItems:@[@"值", @"地址"]];
         [self.objectTypeSegmentControl addTarget:self action:@selector(didChangeType) forControlEvents:UIControlEventValueChanged];
         self.objectTypeSegmentControl.selectedSegmentIndex = 0;
         [self addSubview:self.objectTypeSegmentControl];

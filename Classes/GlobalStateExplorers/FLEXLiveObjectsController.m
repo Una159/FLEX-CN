@@ -38,7 +38,7 @@ static const NSInteger kFLEXLiveObjectsSortBySizeIndex = 2;
     self.activatesSearchBarAutomatically = YES;
     self.searchBarDebounceInterval = kFLEXDebounceInstant;
     self.showsCarousel = YES;
-    self.carousel.items = @[@"A→Z", @"Count", @"Size"];
+    self.carousel.items = @[@"名称", @"数量", @"大小"];
     
     self.refreshControl = [UIRefreshControl new];
     [self.refreshControl addTarget:self action:@selector(refreshControlDidRefresh:) forControlEvents:UIControlEventValueChanged];

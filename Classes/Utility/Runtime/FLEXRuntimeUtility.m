@@ -138,9 +138,9 @@ NSString * const FLEXRuntimeUtilityErrorDomain = @"FLEXRuntimeUtilityErrorDomain
     if (!description.length) {
         NSString *cls = NSStringFromClass(object_getClass(object));
         if (object_isClass(object)) {
-            description = [cls stringByAppendingString:@" class (no description)"];
+            description = [cls stringByAppendingString:@"（类，无描述）"];
         } else {
-            description = [cls stringByAppendingString:@" instance (no description)"];
+            description = [cls stringByAppendingString:@"（实例，无描述）"];
         }
     }
 
@@ -170,7 +170,7 @@ NSString * const FLEXRuntimeUtilityErrorDomain = @"FLEXRuntimeUtilityErrorDomain
         description = [description stringByReplacingOccurrencesOfString:@"\t" withString:@" "];
         description = [description stringByReplacingOccurrencesOfString:@"    " withString:@" "];
     } @catch (NSException *e) {
-        description = [@"Thrown: " stringByAppendingString:e.reason ?: @"(nil exception reason)"];
+        description = [@"异常：" stringByAppendingString:e.reason ?: @"（无异常原因）"];
     }
 
     if (!description) {
@@ -328,7 +328,7 @@ NSString * const FLEXRuntimeUtilityErrorDomain = @"FLEXRuntimeUtilityErrorDomain
     if (mightForwardMsgSend || ![self safeObject:object respondsToSelector:selector]) {
         if (error) {
             NSString *msg = [NSString
-                stringWithFormat:@"This object does not respond to the selector %@",
+                stringWithFormat:@"此对象不响应选择器 %@",
                 NSStringFromSelector(selector)
             ];
             NSDictionary<NSString *, id> *userInfo = @{ NSLocalizedDescriptionKey : msg };
@@ -398,8 +398,8 @@ NSString * const FLEXRuntimeUtilityErrorDomain = @"FLEXRuntimeUtilityErrorDomain
                 if (strcmp([argumentValue objCType], typeEncodingCString) != 0) {
                     if (error) {
                         NSString *msg =  [NSString
-                            stringWithFormat:@"Type encoding mismatch for argument at index %lu. "
-                            "Value type: %s; Method argument type: %s.",
+                            stringWithFormat:@"索引 %lu 的参数类型编码不匹配。"
+                            "值类型：%s；方法参数类型：%s。",
                             (unsigned long)argumentsArrayIndex, argumentValue.objCType, typeEncodingCString
                         ];
                         NSDictionary<NSString *, id> *userInfo = @{ NSLocalizedDescriptionKey : msg };
@@ -468,10 +468,10 @@ NSString * const FLEXRuntimeUtilityErrorDomain = @"FLEXRuntimeUtilityErrorDomain
         if (error) {
             // "… on <class>" / "… on instance of <class>"
             NSString *class = NSStringFromClass([object class]);
-            NSString *calledOn = object == [object class] ? class : [@"an instance of " stringByAppendingString:class];
+            NSString *calledOn = object == [object class] ? class : [@"类实例：" stringByAppendingString:class];
 
             NSString *message = [NSString
-                stringWithFormat:@"Exception '%@' thrown while performing selector '%@' on %@.\nReason:\n\n%@",
+                stringWithFormat:@"异常“%@”：调用选择器“%@”时，目标为%@。\n原因：\n\n%@",
                 exception.name, NSStringFromSelector(selector), calledOn, exception.reason
             ];
 
