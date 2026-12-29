@@ -25,6 +25,158 @@
 #import "FLEXGlobalsSection.h"
 #import "UIBarButtonItem+FLEX.h"
 
+
+#if __has_include(<UIKit/UIGlassEffect.h>)
+#import <UIKit/UIGlassEffect.h>
+#endif
+
+// A light, self-contained notice presented by the existing debug menu.
+@interface FLEXCNLocalizationNoticeController : UIViewController
+@property (nonatomic) BOOL dismissTimerStarted;
+- (void)dismissNotice;
+@end
+
+@implementation FLEXCNLocalizationNoticeController
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+
+    if (@available(iOS 13.0, *)) {
+        self.overrideUserInterfaceStyle = UIUserInterfaceStyleLight;
+    }
+    self.view.backgroundColor = [UIColor colorWithWhite:0.0 alpha:0.22];
+    self.view.accessibilityViewIsModal = YES;
+
+    UIVisualEffect *effect = nil;
+#if __has_include(<UIKit/UIGlassEffect.h>)
+    if (@available(iOS 26.0, *)) {
+        effect = [[UIGlassEffect alloc] init];
+    }
+#endif
+    if (!effect) {
+        if (@available(iOS 13.0, *)) {
+            effect = [UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemMaterialLight];
+        } else {
+            effect = [UIBlurEffect effectWithStyle:UIBlurEffectStyleExtraLight];
+        }
+    }
+
+    UIView *shadowHost = [UIView new];
+    shadowHost.translatesAutoresizingMaskIntoConstraints = NO;
+    shadowHost.layer.shadowColor = UIColor.blackColor.CGColor;
+    shadowHost.layer.shadowOpacity = 0.22;
+    shadowHost.layer.shadowRadius = 22.0;
+    shadowHost.layer.shadowOffset = CGSizeMake(0.0, 10.0);
+    [self.view addSubview:shadowHost];
+
+    UIVisualEffectView *glass = [[UIVisualEffectView alloc] initWithEffect:effect];
+    glass.translatesAutoresizingMaskIntoConstraints = NO;
+    glass.layer.cornerRadius = 26.0;
+    glass.layer.borderWidth = 1.0;
+    glass.layer.borderColor = [UIColor colorWithWhite:1.0 alpha:0.85].CGColor;
+    glass.clipsToBounds = YES;
+    glass.contentView.backgroundColor = [UIColor colorWithWhite:1.0 alpha:0.86];
+    [shadowHost addSubview:glass];
+
+    UILabel *heading = [UILabel new];
+    heading.text = @"FLEX-CN · 汉化说明";
+    heading.textColor = UIColor.blackColor;
+    heading.font = [UIFont systemFontOfSize:21.0 weight:UIFontWeightSemibold];
+    heading.textAlignment = NSTextAlignmentCenter;
+    heading.numberOfLines = 0;
+    [heading setContentCompressionResistancePriority:UILayoutPriorityRequired forAxis:UILayoutConstraintAxisVertical];
+    heading.accessibilityTraits |= UIAccessibilityTraitHeader;
+
+    UILabel *body = [UILabel new];
+    body.translatesAutoresizingMaskIntoConstraints = NO;
+    body.text = @"本项目基于 FLEX（FLEXTool/FLEX）开源项目，由 FLEX-CN 提供简体中文汉化。\n\n保留原版可视化调试功能，仅供自用或经明确授权的应用开发调试。请勿冒充官方或倒卖免费汉化版本，分发须遵循上游许可证。";
+    body.textColor = UIColor.blackColor;
+    body.font = [UIFont preferredFontForTextStyle:UIFontTextStyleBody];
+    body.numberOfLines = 0;
+    [body setContentCompressionResistancePriority:UILayoutPriorityRequired forAxis:UILayoutConstraintAxisVertical];
+    if (@available(iOS 10.0, *)) {
+        body.adjustsFontForContentSizeCategory = YES;
+    }
+
+    UIScrollView *bodyScroll = [UIScrollView new];
+    bodyScroll.translatesAutoresizingMaskIntoConstraints = NO;
+    bodyScroll.alwaysBounceVertical = NO;
+    bodyScroll.showsHorizontalScrollIndicator = NO;
+    [bodyScroll addSubview:body];
+    NSLayoutConstraint *naturalBodyHeight = [bodyScroll.heightAnchor constraintEqualToAnchor:body.heightAnchor];
+    naturalBodyHeight.priority = UILayoutPriorityDefaultHigh;
+
+    UIButton *dismiss = [UIButton buttonWithType:UIButtonTypeSystem];
+    [dismiss setTitle:@"知道了" forState:UIControlStateNormal];
+    [dismiss setTitleColor:UIColor.blackColor forState:UIControlStateNormal];
+    dismiss.tintColor = UIColor.blackColor;
+    dismiss.titleLabel.font = [UIFont systemFontOfSize:17.0 weight:UIFontWeightSemibold];
+    dismiss.backgroundColor = [UIColor colorWithWhite:1.0 alpha:0.58];
+    dismiss.layer.cornerRadius = 16.0;
+    dismiss.layer.borderWidth = 1.0;
+    dismiss.layer.borderColor = [UIColor colorWithWhite:0.0 alpha:0.08].CGColor;
+    [dismiss addTarget:self action:@selector(dismissNotice) forControlEvents:UIControlEventTouchUpInside];
+
+    UIStackView *stack = [[UIStackView alloc] initWithArrangedSubviews:@[heading, bodyScroll, dismiss]];
+    stack.translatesAutoresizingMaskIntoConstraints = NO;
+    stack.axis = UILayoutConstraintAxisVertical;
+    stack.alignment = UIStackViewAlignmentFill;
+    stack.spacing = 16.0;
+    [glass.contentView addSubview:stack];
+
+    UILayoutGuide *guide = self.view.layoutMarginsGuide;
+    if (@available(iOS 11.0, *)) {
+        guide = self.view.safeAreaLayoutGuide;
+    }
+    NSLayoutConstraint *preferredWidth = [shadowHost.widthAnchor constraintEqualToAnchor:guide.widthAnchor constant:-36.0];
+    preferredWidth.priority = UILayoutPriorityDefaultHigh;
+    [NSLayoutConstraint activateConstraints:@[
+        [shadowHost.centerXAnchor constraintEqualToAnchor:guide.centerXAnchor],
+        [shadowHost.centerYAnchor constraintEqualToAnchor:guide.centerYAnchor],
+        [shadowHost.leadingAnchor constraintGreaterThanOrEqualToAnchor:guide.leadingAnchor constant:18.0],
+        [shadowHost.trailingAnchor constraintLessThanOrEqualToAnchor:guide.trailingAnchor constant:-18.0],
+        [shadowHost.topAnchor constraintGreaterThanOrEqualToAnchor:guide.topAnchor constant:12.0],
+        [shadowHost.bottomAnchor constraintLessThanOrEqualToAnchor:guide.bottomAnchor constant:-12.0],
+        [shadowHost.widthAnchor constraintLessThanOrEqualToConstant:390.0],
+        preferredWidth,
+        [glass.leadingAnchor constraintEqualToAnchor:shadowHost.leadingAnchor],
+        [glass.trailingAnchor constraintEqualToAnchor:shadowHost.trailingAnchor],
+        [glass.topAnchor constraintEqualToAnchor:shadowHost.topAnchor],
+        [glass.bottomAnchor constraintEqualToAnchor:shadowHost.bottomAnchor],
+        [stack.leadingAnchor constraintEqualToAnchor:glass.contentView.leadingAnchor constant:22.0],
+        [stack.trailingAnchor constraintEqualToAnchor:glass.contentView.trailingAnchor constant:-22.0],
+        [stack.topAnchor constraintEqualToAnchor:glass.contentView.topAnchor constant:24.0],
+        [stack.bottomAnchor constraintEqualToAnchor:glass.contentView.bottomAnchor constant:-20.0],
+        [body.leadingAnchor constraintEqualToAnchor:bodyScroll.leadingAnchor],
+        [body.trailingAnchor constraintEqualToAnchor:bodyScroll.trailingAnchor],
+        [body.topAnchor constraintEqualToAnchor:bodyScroll.topAnchor],
+        [body.bottomAnchor constraintEqualToAnchor:bodyScroll.bottomAnchor],
+        [body.widthAnchor constraintEqualToAnchor:bodyScroll.widthAnchor],
+        [bodyScroll.heightAnchor constraintGreaterThanOrEqualToConstant:24.0],
+        naturalBodyHeight,
+        [dismiss.heightAnchor constraintGreaterThanOrEqualToConstant:48.0]
+    ]];
+}
+
+- (void)viewDidAppear:(BOOL)animated {
+    [super viewDidAppear:animated];
+    if (self.dismissTimerStarted) return;
+    self.dismissTimerStarted = YES;
+
+    __weak FLEXCNLocalizationNoticeController *weakSelf = self;
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(5.0 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        [weakSelf dismissNotice];
+    });
+}
+
+- (void)dismissNotice {
+    if (self.presentingViewController && !self.isBeingDismissed && !self.presentedViewController) {
+        [self dismissViewControllerAnimated:YES completion:nil];
+    }
+}
+
+@end
+
 @interface FLEXGlobalsViewController ()
 /// Only displayed sections of the table view; empty sections are purged from this array.
 @property (nonatomic) NSArray<FLEXGlobalsSection *> *sections;
@@ -188,31 +340,17 @@
 - (void)viewDidAppear:(BOOL)animated {
     [super viewDidAppear:animated];
 
-    // Show once per process, only after the existing debug menu is visible.
-    // This notice does not change how FLEX is installed or presented.
     static BOOL didShowLocalizationNotice = NO;
     if (didShowLocalizationNotice || !self.view.window || self.presentedViewController ||
         (self.navigationController && self.navigationController.visibleViewController != self)) {
         return;
     }
 
-    UIAlertController *notice = [UIAlertController
-        alertControllerWithTitle:@"FLEX-CN · 汉化说明"
-        message:@"本项目基于 FLEX（FLEXTool/FLEX）开源项目，由 FLEX-CN 提供简体中文汉化。\n\n保留原版可视化调试功能，仅供自用或经明确授权的应用开发调试。请勿冒充官方或倒卖免费汉化版本，分发须遵循上游许可证。"
-        preferredStyle:UIAlertControllerStyleAlert
-    ];
-    [notice addAction:[UIAlertAction actionWithTitle:@"知道了" style:UIAlertActionStyleDefault handler:nil]];
+    FLEXCNLocalizationNoticeController *notice = [FLEXCNLocalizationNoticeController new];
+    notice.modalPresentationStyle = UIModalPresentationOverFullScreen;
+    notice.modalTransitionStyle = UIModalTransitionStyleCrossDissolve;
     didShowLocalizationNotice = YES;
-
-    __weak UIAlertController *weakNotice = notice;
-    [self presentViewController:notice animated:YES completion:^{
-        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(5.0 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-            UIAlertController *visibleNotice = weakNotice;
-            if (visibleNotice.presentingViewController && !visibleNotice.isBeingDismissed) {
-                [visibleNotice dismissViewControllerAnimated:YES completion:nil];
-            }
-        });
-    }];
+    [self presentViewController:notice animated:YES completion:nil];
 }
 
 - (NSArray<FLEXGlobalsSection *> *)makeSections {
