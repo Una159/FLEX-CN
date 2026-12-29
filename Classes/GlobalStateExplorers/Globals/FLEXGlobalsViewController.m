@@ -185,6 +185,36 @@
     }
 }
 
+- (void)viewDidAppear:(BOOL)animated {
+    [super viewDidAppear:animated];
+
+    // Show once per process, only after the existing debug menu is visible.
+    // This notice does not change how FLEX is installed or presented.
+    static BOOL didShowLocalizationNotice = NO;
+    if (didShowLocalizationNotice || !self.view.window || self.presentedViewController ||
+        (self.navigationController && self.navigationController.visibleViewController != self)) {
+        return;
+    }
+
+    UIAlertController *notice = [UIAlertController
+        alertControllerWithTitle:@"FLEX-CN · 汉化说明"
+        message:@"本项目基于 FLEX（FLEXTool/FLEX）开源项目，由 FLEX-CN 提供简体中文汉化。\n\n保留原版可视化调试功能，仅供自有或明确授权的应用开发调试。请勿冒充官方或倒卖免费汉化版本，分发须遵循上游许可证。"
+        preferredStyle:UIAlertControllerStyleAlert
+    ];
+    [notice addAction:[UIAlertAction actionWithTitle:@"知道了" style:UIAlertActionStyleDefault handler:nil]];
+    didShowLocalizationNotice = YES;
+
+    __weak UIAlertController *weakNotice = notice;
+    [self presentViewController:notice animated:YES completion:^{
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(5.0 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+            UIAlertController *visibleNotice = weakNotice;
+            if (visibleNotice.presentingViewController && !visibleNotice.isBeingDismissed) {
+                [visibleNotice dismissViewControllerAnimated:YES completion:nil];
+            }
+        });
+    }];
+}
+
 - (NSArray<FLEXGlobalsSection *> *)makeSections {
     NSMutableArray<FLEXGlobalsSection *> *sections = [NSMutableArray array];
     // Do we have custom sections to add?
