@@ -2,46 +2,45 @@
 
 [简体中文](README.md) · **English**
 
-FLEX-CN is an independently maintained Simplified Chinese branch of [FLEX (Flipboard Explorer)](https://github.com/FLEXTool/FLEX), an in-app visual debugging toolkit for iOS developers.
+FLEX-CN is an independently maintained Simplified Chinese edition of [FLEX (Flipboard Explorer)](https://github.com/FLEXTool/FLEX), an in-app visual debugging toolkit for iOS developers. It preserves upstream architecture, APIs, and functionality, and is intended for applications developed by the user or explicitly authorized debugging environments.
 
-The project focuses on interface localization while preserving upstream architecture, APIs, and functionality. It adds no runtime debugging mechanisms and is intended for owned applications and explicitly authorized development environments.
+## Localization and interface
 
-## Features
+- First-level entries, second-level categories, third-level actions, common dialogs, input hints, and error descriptions.
+- Translations for existing view hierarchy, layout analysis, 3D snapshots, bookmarks, and tabs.
+- Original class names, method names, system APIs, configuration keys, technical identifiers, and dynamic data remain intact.
+- Native Liquid Glass toolbar on iOS 26; a light glass localization notice with black text opens once when the main debug menu is first shown, dismissing after five seconds. Earlier iOS versions use a light blur material.
 
-- View hierarchy browsing, property inspection, and layout analysis
-- Three-dimensional view snapshots and image previews
-- Bookmarks, tabs, and common shortcuts
-- Log, network information, and data browsing interfaces
-- Object information, technical metadata, and configuration interfaces
+## Upstream and maintenance
 
-## Localization status
+| Item | Current status |
+| --- | --- |
+| Upstream baseline | FLEX 5.22.10 · [dac6130](https://github.com/FLEXTool/FLEX/commit/dac6130e0c7aca0bbf7ff8c0b57ba284776bfdff) |
+| Static source screening | 174 Objective-C / Objective-C++ implementation files and 254 headers |
+| Localization patch | [Three-level menu localization](https://github.com/Una159/FLEX-CN/commit/0c702c762a4d8d1d2f0690663887c6a0e7ce6297) |
+| Interface update | [Light glass localization notice](https://github.com/Una159/FLEX-CN/commit/e81e4bb39229388a0eaf8d09429fd158554626ef) |
+| Physical-device testing | Latest changes pending verification |
 
-Based on FLEX **5.22.10**, all 174 Objective-C / Objective-C++ implementation files have been reviewed. As of [baa7b1d](https://github.com/Una159/FLEX-CN/commit/baa7b1d), 72 source files and 555 display-text occurrences have been updated.
-
-A subsequent localization pass statically screened all 174 implementation files and 254 headers for first-level entries, second-level categories and third-level actions, including editor prompts and accessible log controls. See the maintenance record for remaining device validation.
-
-Class names, method names, APIs, configuration keys, technical identifiers, and dynamic data retain their original meaning. System-generated logs and exceptions are not guaranteed to appear in Chinese. Complete interface coverage and physical-device compatibility still require verification.
-
-See the [localization maintenance record](LOCALIZATION.zh-Hans.md) for details.
+See the [localization maintenance record](LOCALIZATION.zh-Hans.md) for the translation history. System-generated logs, exceptions, and dynamic application data are not fixed interface strings; static screening is not exhaustive runtime verification.
 
 ## Build and verification
 
-The upstream Xcode project and Swift Package Manager configuration are retained. GitHub Actions verifies Debug compilation of the existing framework for the iOS Simulator.
+The upstream Xcode project and Swift Package Manager configuration are retained. GitHub Actions provides a manually triggered iOS Simulator Debug compilation check. The latest changes have not completed physical-device acceptance testing; a successful build does not establish full compatibility.
 
-- [Build history](https://github.com/Una159/FLEX-CN/actions)
-- [Compilation workflow](.github/workflows/verify.yml)
-- [Upstream documentation](https://github.com/FLEXTool/FLEX/blob/dac6130e0c7aca0bbf7ff8c0b57ba284776bfdff/README.md)
+[Build history](https://github.com/Una159/FLEX-CN/actions) · [Verification workflow](.github/workflows/verify.yml)
 
-No independently published release has yet passed physical-device acceptance testing. Successful compilation does not establish complete interface coverage or compatibility with every iOS version.
+## Independent development modules
 
-## Maintenance and feedback
+[VisualLab](Tools/VisualLab/README.md) · Chinese visual component preview and styling laboratory.
 
-Translations are maintained independently while upstream fixes are reviewed for integration. When reporting a localization issue, include the FLEX-CN commit, iOS version, a screenshot of the relevant interface, and your suggested translation. Do not include account details, tokens, or other sensitive information in public issues.
+## Feedback
+
+For translation, text truncation, or display issues, include the project commit, iOS version, and a screenshot of the relevant page. Do not include sensitive information.
 
 [Report an issue](https://github.com/Una159/FLEX-CN/issues)
 
-## License and acknowledgements
+## License
 
-FLEX was developed by Flipboard and the FLEX community. FLEX-CN retains the original [LICENSE](LICENSE), upstream copyright notices, and distribution restrictions. FLEX uses private APIs; its license explicitly prohibits inclusion in applications submitted to the App Store.
+The original FLEX [LICENSE](LICENSE) and copyright notices are retained. FLEX-CN is not an official Flipboard or FLEX release. Please do not misrepresent this free localization as an official or paid exclusive product; distribution is governed by the upstream license. The upstream license prohibits inclusion in applications submitted to the App Store.
 
-Thanks to all upstream contributors. FLEX-CN is independently maintained and is not an official upstream release.
+Thanks to the FLEX community and all upstream contributors.
