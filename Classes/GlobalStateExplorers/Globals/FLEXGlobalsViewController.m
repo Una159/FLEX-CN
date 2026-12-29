@@ -198,7 +198,7 @@
 
     UIAlertController *notice = [UIAlertController
         alertControllerWithTitle:@"FLEX-CN · 汉化说明"
-        message:@"本项目基于 FLEX（FLEXTool/FLEX）开源项目，由 FLEX-CN 提供简体中文汉化。\n\n保留原版可视化调试功能，仅供自有或明确授权的应用开发调试。请勿冒充官方或倒卖免费汉化版本，分发须遵循上游许可证。"
+        message:@"本项目基于 FLEX（FLEXTool/FLEX）开源项目，由 FLEX-CN 提供简体中文汉化。\n\n保留原版可视化调试功能，仅供自用或经明确授权的应用开发调试。请勿冒充官方或倒卖免费汉化版本，分发须遵循上游许可证。"
         preferredStyle:UIAlertControllerStyleAlert
     ];
     [notice addAction:[UIAlertAction actionWithTitle:@"知道了" style:UIAlertActionStyleDefault handler:nil]];
