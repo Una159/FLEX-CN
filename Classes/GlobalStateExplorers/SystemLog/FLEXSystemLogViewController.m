@@ -135,6 +135,10 @@ static BOOL my_os_log_shim_enabled(void *addr) {
         action:@selector(showLogSettings)
     ];
 
+    scrollDown.accessibilityLabel = @"滚动到日志底部";
+    self.pauseButton.accessibilityLabel = self.isPaused ? @"继续日志更新" : @"暂停日志更新";
+    settings.accessibilityLabel = @"系统日志设置";
+
     [self addToolbarItems:@[scrollDown, self.pauseButton, settings]];
 }
 
@@ -214,6 +218,7 @@ static BOOL my_os_log_shim_enabled(void *addr) {
     self.isPaused = !self.isPaused;
     UIImage *newIcon = self.isPaused ? [UIImage systemImageNamed:@"play.fill"] : [UIImage systemImageNamed:@"pause.fill"];
     self.pauseButton.image = newIcon;
+    self.pauseButton.accessibilityLabel = self.isPaused ? @"继续日志更新" : @"暂停日志更新";
 }
 
 - (void)showLogSettings {
