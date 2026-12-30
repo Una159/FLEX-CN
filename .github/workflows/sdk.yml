@@ -41,9 +41,14 @@ jobs:
             local binary="$1"
             shift
             test -f "$binary"
-            xcrun lipo -verify_arch "$@" "$binary"
             local actual arch thin
             actual="$(xcrun lipo -archs "$binary")"
+            for arch in "$@"; do
+              case " $actual " in
+                *" $arch "*) ;;
+                *) echo "Missing architecture: $arch (found: $actual)" >&2; return 1 ;;
+              esac
+            done
             for arch in $actual; do
               thin="$work/check/$arch.a"
               if [[ "$actual" == "$arch" ]]; then
