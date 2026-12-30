@@ -27,7 +27,9 @@ FLEX-CN 是 [FLEX（Flipboard Explorer）](https://github.com/FLEXTool/FLEX) 的
 
 保留上游 Xcode 工程与 Swift Package Manager 配置。仓库 Actions 采用手动触发的 iOS 模拟器 Debug 编译验证；最新补丁尚未完成真机验收，不将编译成功视为完整兼容性证明。
 
-[构建记录](https://github.com/Una159/FLEX-CN/actions) · [验证配置](.github/workflows/verify.yml)
+[构建记录](https://github.com/Una159/FLEX-CN/actions) · [验证配置](.github/workflows/verify.yml) · [Debug SDK 打包](.github/workflows/sdk.yml)
+
+独立的手动 SDK 任务用于生成静态 XCFramework（iOS 真机 arm64 与模拟器 arm64/x86_64），供自有 App 的 Debug 目标链接使用。该任务校验静态库及目标平台，上传 SDK、许可证和源码提交标识；不生成可独立安装或注入的插件。首次 SDK 构建与集成测试尚待验证。
 
 ## 独立开发模块
 
