@@ -27,7 +27,9 @@ See the [localization maintenance record](LOCALIZATION.zh-Hans.md) for the trans
 
 The upstream Xcode project and Swift Package Manager configuration are retained. GitHub Actions provides a manually triggered iOS Simulator Debug compilation check. The latest changes have not completed physical-device acceptance testing; a successful build does not establish full compatibility.
 
-[Build history](https://github.com/Una159/FLEX-CN/actions) · [Verification workflow](.github/workflows/verify.yml)
+[Build history](https://github.com/Una159/FLEX-CN/actions) · [Verification workflow](.github/workflows/verify.yml) · [Debug SDK packaging](.github/workflows/sdk.yml)
+
+A separate manual SDK job creates a static XCFramework (arm64 for iOS devices, arm64/x86_64 for the simulator) for linking into Debug targets of apps you develop. It verifies the static archives and platform slices, and uploads the SDK, license, and source commit identifier. It does not produce a standalone installable or injectable plugin. Initial SDK build and integration testing are pending.
 
 ## Independent development modules
 
