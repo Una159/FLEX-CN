@@ -1,0 +1,116 @@
+name: FLEX-CN Debug SDK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package-sdk:
+    name: Build static Debug XCFramework
+    runs-on: macos-26-intel
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build and verify static libraries
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/flex-cn-sdk"
+          mkdir -p "$work/device" "$work/simulator" "$work/check"
+
+          build_framework() {
+            local destination="$1" sdk="$2" archs="$3" output="$4"
+            xcodebuild -project FLEX.xcodeproj \
+              -scheme FLEX \
+              -configuration Debug \
+              -sdk "$sdk" \
+              -destination "$destination" \
+              -derivedDataPath "$work/derived-$sdk" \
+              "CONFIGURATION_BUILD_DIR=$output" \
+              "ARCHS=$archs" \
+              ONLY_ACTIVE_ARCH=NO \
+              MACH_O_TYPE=staticlib \
+              CODE_SIGNING_ALLOWED=NO \
+              build
+          }
+
+          verify_static() {
+            local binary="$1"
+            shift
+            test -f "$binary"
+            xcrun lipo -verify_arch "$@" "$binary"
+            local actual arch thin
+            actual="$(xcrun lipo -archs "$binary")"
+            for arch in $actual; do
+              thin="$work/check/$arch.a"
+              if [[ "$actual" == "$arch" ]]; then
+                cp "$binary" "$thin"
+              else
+                xcrun lipo "$binary" -thin "$arch" -output "$thin"
+              fi
+              xcrun ar -t "$thin" > /dev/null
+              rm -f "$thin"
+            done
+          }
+
+          build_framework 'generic/platform=iOS' iphoneos arm64 "$work/device"
+          build_framework 'generic/platform=iOS Simulator' iphonesimulator 'arm64 x86_64' "$work/simulator"
+
+          verify_static "$work/device/FLEX.framework/FLEX" arm64
+          verify_static "$work/simulator/FLEX.framework/FLEX" arm64 x86_64
+
+      - name: Assemble SDK and verify supported platforms
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/flex-cn-sdk"
+          output="$RUNNER_TEMP/flex-cn-distribution"
+          mkdir -p "$output"
+          xcodebuild -create-xcframework \
+            -framework "$work/device/FLEX.framework" \
+            -framework "$work/simulator/FLEX.framework" \
+            -output "$output/FLEX.xcframework"
+
+          python3 - "$output/FLEX.xcframework/Info.plist" <<'PY'
+          import plistlib
+          import sys
+
+          with open(sys.argv[1], "rb") as f:
+              libraries = plistlib.load(f)["AvailableLibraries"]
+          actual = {
+              (item["SupportedPlatform"], item.get("SupportedPlatformVariant", "")):
+              set(item["SupportedArchitectures"])
+              for item in libraries
+          }
+          expected = {
+              ("ios", ""): {"arm64"},
+              ("ios", "simulator"): {"arm64", "x86_64"},
+          }
+          if actual != expected:
+              raise SystemExit(f"Unexpected XCFramework slices: {actual}")
+          print("Verified iOS device and simulator slices.")
+          PY
+
+          cp LICENSE "$output/LICENSE"
+          git rev-parse HEAD > "$output/SOURCE_COMMIT.txt"
+          cat > "$output/README.txt" <<'DOC'
+          FLEX-CN Debug SDK
+          A static XCFramework for development and debugging in your own iOS app.
+          Integrate FLEX.xcframework into the app's Debug target as Do Not Embed.
+          For Objective-C categories, set the Debug linker flag -ObjC.
+          Link the SDK's required system libraries, including sqlite3 and z.
+          Keep this development-only SDK out of production builds.
+          The device and simulator variants are linked at app build time.
+          This archive is not a standalone installable or injectable plugin.
+          DOC
+
+      - name: Upload Debug SDK
+        uses: actions/upload-artifact@v4
+        with:
+          name: FLEX-CN-Debug-XCFramework
+          path: ${{ runner.temp }}/flex-cn-distribution/
+          if-no-files-found: error
+          retention-days: 7
